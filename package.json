@@ -23,7 +23,7 @@
     "@cloudflare/vitest-plugin": "^1.5.1",
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
     "@fontsource/kalam": "^5.3.0",
-    "@inlang/paraglide-js": "^3.1.0",
+    "@inlang/paraglide-js": "^3.2.1",
     "@sveltejs/adapter-cloudflare": "^8.0.0",
     "@sveltejs/kit": "^3.0.0",
     "@sveltejs/vite-plugin-svelte": "^7.2.0",

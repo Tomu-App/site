@@ -2,3 +2,8 @@ allowBuilds:
   workerd: true
   esbuild: true
 engineStrict: true
+# Packages must be out for 2 days before install, so a hijacked release has time to be caught.
+minimumReleaseAge: 2880
+# Paraglide 3.2.1 fixes the duplicate runtime on Windows (opral/paraglide-js#877); drop this once it is older than the cutoff.
+minimumReleaseAgeExclude:
+  - "@inlang/paraglide-js@3.2.1"
