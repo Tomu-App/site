@@ -6,6 +6,10 @@ Every user-facing change adds an entry under `[Unreleased]` in the matching cate
 
 ## [Unreleased]
 
+### Added
+
+- Sitemap at `/sitemap.xml` with both language versions of every page, referenced from `robots.txt`.
+
 ## [0.1.0] - 2026-11-08
 
 First public release, live at `tomu.foo`.

@@ -21,7 +21,16 @@ export default defineConfig({
       // English route dirs also exist unprefixed; only the localized URLs may be prerendered (no duplicate /privacy.html).
       prerender: {
         handleUnseenRoutes: "ignore",
-        entries: ["/", "/en", "/impressum", "/datenschutz", "/en/legal-notice", "/en/privacy", "/bar"],
+        entries: [
+          "/",
+          "/en",
+          "/impressum",
+          "/datenschutz",
+          "/en/legal-notice",
+          "/en/privacy",
+          "/bar",
+          "/sitemap.xml",
+        ],
       },
       csp: {
         mode: "auto",
