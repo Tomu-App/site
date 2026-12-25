@@ -30,6 +30,8 @@ export default defineConfig({
           "/en/privacy",
           "/devlog",
           "/en/devlog",
+          "/devlog/feed.xml",
+          "/en/devlog/feed.xml",
           "/bar",
           "/sitemap.xml",
         ],

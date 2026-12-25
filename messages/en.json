@@ -85,6 +85,7 @@
   "devlog_title": "Dev log",
   "devlog_page_title": "Dev log – Tomu",
   "devlog_intro": "What is happening in Tomu's development.",
+  "devlog_rss": "RSS",
   "devlog_expand": "Expand",
   "devlog_collapse": "Collapse",
   "devlog_load_older": "Load older entries",
