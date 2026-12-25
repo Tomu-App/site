@@ -47,6 +47,15 @@ Build-Schutz: Nur der Produktions-Deploy setzt `REQUIRE_PROD_CONFIG=1`. Mit dem 
 
 Wer lokal einen Produktions-Build prüfen will: `REQUIRE_PROD_CONFIG=1 TURNSTILE_SITE_KEY=<key> pnpm build`.
 
+## Dev-Log-Editor (`/admin`)
+
+Sveltia CMS mit GitHub-Anmeldung. Speichern im CMS committet direkt auf `main` und löst damit den Deploy aus; das dürfen nur Admins (Ausnahme im Branch-Ruleset).
+
+1. Unter GitHub, Settings, Developer settings eine OAuth-App anlegen, Callback-URL `https://tomu.foo/api/cms/callback`.
+2. `pnpm exec wrangler secret put GITHUB_CLIENT_ID` und `pnpm exec wrangler secret put GITHUB_CLIENT_SECRET` ausführen, und zwar **vor** dem ersten Deploy mit dem Editor, sonst schlägt dieser fehl.
+
+Lokal braucht es eine zweite OAuth-App mit Callback `http://localhost:5173/api/cms/callback`, deren Werte in `.env.local` stehen. Den Editor dann unter `http://localhost:5173/admin/index.html` öffnen. Auch lokal gespeicherte Beiträge landen auf `main`.
+
 ## Mitwirken
 
 Siehe [CONTRIBUTING.md](CONTRIBUTING.md). Es gilt der [Code of Conduct](CODE_OF_CONDUCT.md). Sicherheitslücken bitte wie in [SECURITY.md](SECURITY.md) beschrieben melden, nicht in öffentlichen Issues.

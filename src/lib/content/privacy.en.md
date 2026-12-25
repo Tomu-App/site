@@ -17,7 +17,7 @@ When you sign up for news about Tomu, we store:
 - the language of the page you signed up on (German or English), so we can write to you in that language,
 - the time and number of the most recent confirmation emails, so nobody can use your address to trigger a flood of emails.
 
-We do not store IP addresses in our database. We do not set cookies, and we do not use analytics or tracking tools.
+We do not store IP addresses in our database. We do not set cookies, and we do not use analytics or tracking tools. The one exception is the editor sign-in at `/admin`, used only by the operator: it sets a technically necessary cookie for at most 10 minutes.
 
 ## What we use the data for
 

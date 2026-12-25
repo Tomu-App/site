@@ -53,7 +53,7 @@ Confirmed:
 - The form must not let strangers spam other people's inboxes; mail scanners must not confirm sign-ups by opening links (hence the button-plus-POST pages).
 - No email addresses, tokens, or full token URLs in logs. No IP addresses stored. Data in Cloudflare D1, EU jurisdiction.
 - Sign-up needs JavaScript because Turnstile does; without JS the page shows a notice instead of the form.
-- No accounts, logins, or admin interface on the site. Sending the actual newsletter updates is out of scope for now.
+- No accounts or logins for visitors; `/admin` (dev log editor, GitHub sign-in) is for the operator only. Sending the actual newsletter updates is out of scope for now.
 - All UI text goes through Paraglide (de, en); no second i18n mechanism.
 - Hosting only on Cloudflare (Workers Paid); no extra running costs beyond that.
 - Dark mode is required. It follows the browser or OS setting only; there is no theme switcher. Both modes must work fully, including for older readers (user's binding constraint).

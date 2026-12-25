@@ -3,9 +3,11 @@ import tailwindcss from "@tailwindcss/vite";
 import adapter from "@sveltejs/adapter-cloudflare";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { defineConfig } from "vite";
+import { copySveltiaPlugin } from "./vite-plugins/copy-sveltia";
 
 export default defineConfig({
   plugins: [
+    copySveltiaPlugin(),
     tailwindcss(),
     sveltekit({
       compilerOptions: {

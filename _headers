@@ -2,3 +2,6 @@
   Referrer-Policy: strict-origin
   X-Content-Type-Options: nosniff
   Content-Security-Policy: frame-ancestors 'none'
+
+/admin/*
+  X-Robots-Tag: noindex

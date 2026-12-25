@@ -34,6 +34,8 @@ CI (`.github/workflows/ci.yml`) runs lint, build, check and tests. `deploy.yml` 
 - `src/lib/components/`: `SignupForm`, `Turnstile`, `LanguageSwitcher`, `TranslationNotice`, `Logo`.
 - `messages/de.json`, `messages/en.json`: all UI and mail text. `src/lib/paraglide/` is generated and gitignored.
 - `test/`: Vitest suites.
+- `devlog/`: dev log posts (one Markdown file per language), written through the CMS.
+- `static/admin/`: Sveltia CMS editor page; its script is copied in by `vite-plugins/copy-sveltia.ts`. `src/routes/api/cms/` is its GitHub sign-in.
 - `src/routes/bar/+server.ts`: intentional easter egg, not leftover test code. The domain is `tomu.foo`, so `foo/bar` answers `baz`. Keep it.
 
 ## Rules

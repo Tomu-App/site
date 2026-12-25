@@ -21,6 +21,10 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+# Sveltia CMS, copied from node_modules at build time
+/static/admin/sveltia-cms.js
+/static/admin/chunks/
+
 # Paraglide
 src/lib/paraglide
 project.inlang/cache/

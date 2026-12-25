@@ -22,7 +22,7 @@
   "ratelimits": [
     { "name": "SIGNUP_LIMITER", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } },
   ],
-  "secrets": { "required": ["TURNSTILE_SECRET", "JWT_SECRET"] },
+  "secrets": { "required": ["TURNSTILE_SECRET", "JWT_SECRET", "GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET"] },
   "triggers": { "crons": ["0 3 * * *"] },
   "routes": [{ "pattern": "tomu.foo", "custom_domain": true }],
   "observability": { "enabled": true, "logs": { "invocation_logs": false } },
