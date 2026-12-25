@@ -63,7 +63,7 @@ export function buildPosts(files: Record<string, string>): Post[] {
   const pairs = new Map<string, Partial<Record<Lang, ReturnType<typeof readFile>>>>();
   for (const [path, source] of Object.entries(files)) {
     const [, slug, lang] = /([^/]+)\.(de|en)\.md$/.exec(path) ?? [];
-    if (!slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
+    if (!slug || !/^[a-z0-9_~-]+$/.test(slug)) {
       throw new Error(`${path}: file name must be <slug>.<de|en>.md with a url slug`);
     }
     pairs.set(slug, { ...pairs.get(slug), [lang]: readFile(path, source) });

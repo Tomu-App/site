@@ -17,7 +17,7 @@ Wenn du dich für Neuigkeiten zu Tomu anmeldest, speichern wir:
 - die Sprache der Seite, auf der du dich angemeldet hast (Deutsch oder Englisch), damit wir dir in dieser Sprache schreiben,
 - Zeitpunkt und Anzahl der zuletzt verschickten Bestätigungsmails, damit niemand über deine Adresse massenhaft Mails auslösen kann.
 
-In unserer Datenbank speichern wir keine IP-Adressen. Wir setzen keine Cookies und nutzen keine Analyse- oder Tracking-Werkzeuge. Eine Ausnahme ist die Anmeldung zur Redaktion unter `/admin`, die nur der Betreiber nutzt: Sie setzt für höchstens 10 Minuten ein technisch notwendiges Cookie.
+In unserer Datenbank speichern wir keine IP-Adressen. Wir setzen keine Cookies und nutzen keine Analyse- oder Tracking-Werkzeuge. Eine Ausnahme ist die Anmeldung zur Redaktion unter `/admin`, die nur der Betreiber nutzt: Sie setzt für höchstens 10 Minuten ein technisch notwendiges Cookie. Außerdem lädt die Redaktion Dateien von unpkg.com und cdn.jsdelivr.net und speichert Beiträge über GitHub.
 
 ## Wofür wir die Daten nutzen
 

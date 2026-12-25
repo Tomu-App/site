@@ -19,6 +19,10 @@ describe("dev log posts", () => {
     expect(posts.map((p) => p.slug)).toEqual(["new", "old"]);
   });
 
+  it("accepts the _ and ~ the CMS keeps in file names", () => {
+    expect(buildPosts(pair("neu-share_code-~2", date))).toHaveLength(1);
+  });
+
   it("names the file of a missing or unfinished language", () => {
     const de = { "/devlog/a.de.md": file("T", date) };
     expect(() => buildPosts(de)).toThrow(/a\.en\.md/);

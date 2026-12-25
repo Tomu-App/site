@@ -251,6 +251,10 @@
 .legal a {
   text-decoration: underline;
 }
+.legal pre {
+  margin-top: 0.75rem;
+  overflow-x: auto;
+}
 .legal blockquote {
   background: var(--door-deep);
   padding: 1rem 1.25rem;

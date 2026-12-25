@@ -9,6 +9,17 @@ Every user-facing change adds an entry under `[Unreleased]` in the matching cate
 ### Added
 
 - Sitemap at `/sitemap.xml` with both language versions of every page, referenced from `robots.txt`.
+- Dev log at `/devlog` with RSS feeds in German and English.
+- Editor for dev log entries at `/admin/`, with GitHub sign-in.
+
+### Changed
+
+- Header with three items and a language dropdown.
+- Privacy policy covers the dev log editor.
+
+### Fixed
+
+- Privacy policy and legal notice now change language when you switch it.
 
 ## [0.1.0] - 2026-11-08
 

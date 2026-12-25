@@ -41,7 +41,7 @@ CI (`.github/workflows/ci.yml`) runs lint, build, check and tests. `deploy.yml` 
 ## Rules
 
 - All user-facing text goes through Paraglide messages, in both `de.json` and `en.json`. No second i18n mechanism, no hardcoded strings.
-- No analytics, tracking or third-party scripts except Cloudflare Turnstile. CSP allows only own sources plus `challenges.cloudflare.com`.
+- No analytics, tracking or third-party scripts except Cloudflare Turnstile. CSP allows only own sources plus `challenges.cloudflare.com`. Exception: the editor at `/admin` has no script CSP, because Sveltia loads files from unpkg and jsdelivr.
 - Never reveal whether an address is registered: every valid sign-up returns the same response.
 - Never log email addresses, tokens or full URLs with tokens. Never store IP addresses.
 - Confirm and unsubscribe pages act only on POST (button), never on GET, so mail scanners cannot trigger them.
