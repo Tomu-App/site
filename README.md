@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/banner-dark.png">
+    <img alt="Tomu: gemeinsame Listen ohne Konto" src=".github/banner-light.png" width="100%">
+  </picture>
+</p>
+
 # Tomu Site
 
 Marketing-Seite und Newsletter-Anmeldung für Tomu. SvelteKit auf Cloudflare Workers mit D1 (Drizzle), Tailwind 4 und Paraglide (nur Deutsch).
