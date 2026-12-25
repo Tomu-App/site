@@ -1,5 +1,6 @@
 import MarkdownIt from "markdown-it";
 import { requireProdConfig } from "../build-mode";
+import { openExternalLinksInNewTab } from "./external-links";
 import legal from "./legal.json";
 
 const values: Record<string, string> = {
@@ -12,18 +13,7 @@ const values: Record<string, string> = {
 // Raw HTML in the markdown stays disabled (default); content is own repo files.
 const md = new MarkdownIt({ linkify: false, breaks: true });
 
-// External links open in a new tab.
-const defaultLinkOpen =
-  md.renderer.rules.link_open ??
-  ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options));
-md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
-  const href = String(tokens[idx].attrGet("href") ?? "");
-  if (/^https?:\/\//.test(href)) {
-    tokens[idx].attrSet("target", "_blank");
-    tokens[idx].attrSet("rel", "noopener noreferrer");
-  }
-  return defaultLinkOpen(tokens, idx, options, env, self);
-};
+openExternalLinksInNewTab(md);
 
 /** Renders trusted repo markdown at build time, filling `{{name}}`, `{{address}}`, `{{email}}` from legal.json. */
 export function renderLegalMarkdown(source: string): string {

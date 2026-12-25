@@ -10,3 +10,4 @@ bun.lockb
 /drizzle/
 /worker-configuration.d.ts
 .impeccable/
+/devlog/
