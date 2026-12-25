@@ -44,6 +44,7 @@
   "signup_captcha_wait": "Bitte warte kurz, bis die Sicherheitsprüfung fertig ist.",
   "signup_noscript": "Für die Anmeldung braucht diese Seite JavaScript, weil die Sicherheitsprüfung (Cloudflare Turnstile) es benötigt. Bitte aktiviere JavaScript und lade die Seite neu.",
   "nav_home": "Tomu, zur Startseite",
+  "nav_devlog": "Dev-Log",
   "footer_legal_notice": "Impressum",
   "footer_privacy": "Datenschutz",
   "footer_github": "GitHub",

@@ -10,6 +10,9 @@
 
   let { children } = $props();
 
+  const navLink =
+    "flex min-h-12 items-center rounded-lg px-2 text-base font-semibold text-door-ink sm:px-4 sm:text-lg";
+
   // Same page in every language, absolute URLs for search engines.
   const alternates = $derived(
     locales.map((locale) => ({
@@ -30,11 +33,12 @@
 <div class="flex min-h-screen flex-col">
   <header class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 pt-6 sm:px-10 sm:pt-8">
     <a href={localizeHref("/")} class="inline-block"><Logo /></a>
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center justify-end gap-1 sm:gap-2">
+      <a href={APP_URL} class="{navLink} underline">{m.app_open()}</a>
       <a
-        href={APP_URL}
-        class="hidden min-h-12 items-center rounded-lg px-4 text-lg font-semibold text-door-ink underline sm:flex"
-        >{m.app_open()}</a
+        href={localizeHref("/devlog")}
+        class="{navLink} underline aria-[current=page]:bg-door-deep"
+        aria-current={page.url.pathname.endsWith("/devlog") ? "page" : undefined}>{m.nav_devlog()}</a
       >
       <LanguageSwitcher />
     </div>

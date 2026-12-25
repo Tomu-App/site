@@ -44,6 +44,7 @@
   "signup_captcha_wait": "Please wait a moment until the security check has finished.",
   "signup_noscript": "This page needs JavaScript for signing up, because the security check (Cloudflare Turnstile) requires it. Please enable JavaScript and reload the page.",
   "nav_home": "Tomu, go to home page",
+  "nav_devlog": "Dev log",
   "footer_legal_notice": "Legal notice",
   "footer_privacy": "Privacy policy",
   "footer_github": "GitHub",
