@@ -243,6 +243,11 @@
   list-style: disc;
   padding-left: 1.5rem;
 }
+.legal ol {
+  list-style: decimal;
+  margin-top: 0.75rem;
+  padding-left: 1.5rem;
+}
 .legal a {
   text-decoration: underline;
 }
@@ -250,6 +255,80 @@
   background: var(--door-deep);
   padding: 1rem 1.25rem;
   border-radius: 0.5rem;
+}
+
+/* Dev log as a metro line: one station per post, hollow terminus at the end. */
+.metro > li {
+  position: relative;
+  padding: 0 0 3rem 2.5rem;
+}
+/* Track from this station to the next one. */
+.metro > li:not(.terminus)::after {
+  content: "";
+  position: absolute;
+  top: 0.8rem;
+  bottom: -0.8rem;
+  left: calc(0.5rem - 2px);
+  border-left: 4px solid var(--action);
+}
+.metro > li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0.3rem;
+  left: 0;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  background: var(--action);
+}
+.metro > li.terminus {
+  min-height: 1.3rem;
+  padding-bottom: 0;
+}
+.metro > li.terminus::before {
+  border: 4px solid var(--action);
+  background: var(--door);
+}
+.metro summary {
+  display: block;
+  cursor: pointer;
+  margin-top: 0.75rem;
+}
+.metro summary::-webkit-details-marker {
+  display: none;
+}
+.metro .excerpt {
+  display: block;
+  max-width: 68ch;
+  overflow-wrap: anywhere;
+}
+.metro > li {
+  scroll-margin-top: 1.5rem;
+}
+.metro .toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  margin-top: 0.75rem;
+  padding: 0 1.25rem;
+  border: 2px solid var(--field-line);
+  border-radius: 0.5rem;
+  font-weight: 700;
+}
+.metro .terminus .toggle {
+  margin-top: 0;
+  cursor: pointer;
+}
+/* Not `.collapse`: Tailwind ships that as `visibility: collapse`, and the button did a perfect vanishing act. */
+.metro details:not([open]) .when-open,
+.metro details[open] :is(.excerpt, .when-closed) {
+  display: none;
+}
+.metro summary:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* Confirm and unsubscribe: one plain note pinned to the door. */

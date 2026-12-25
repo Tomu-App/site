@@ -1,4 +1,4 @@
-import type MarkdownIt from "markdown-it";
+import type { MarkdownIt } from "markdown-it";
 
 /** External links open in a new tab. */
 export function openExternalLinksInNewTab(md: MarkdownIt): void {

@@ -81,5 +81,12 @@
   "share_demo_list_1": "Weekend",
   "share_demo_list_2": "Gift ideas",
   "share_demo_list_3": "Cleaning rota",
-  "share_demo_label_wg": "Flat"
+  "share_demo_label_wg": "Flat",
+  "devlog_title": "Dev log",
+  "devlog_page_title": "Dev log – Tomu",
+  "devlog_intro": "What is happening in Tomu's development.",
+  "devlog_expand": "Expand",
+  "devlog_collapse": "Collapse",
+  "devlog_load_older": "Load older entries",
+  "devlog_empty": "No entries yet."
 }

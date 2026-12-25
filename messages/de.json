@@ -81,5 +81,12 @@
   "share_demo_list_1": "Wochenende",
   "share_demo_list_2": "Geschenkideen",
   "share_demo_list_3": "Putzplan",
-  "share_demo_label_wg": "WG"
+  "share_demo_label_wg": "WG",
+  "devlog_title": "Dev-Log",
+  "devlog_page_title": "Dev-Log – Tomu",
+  "devlog_intro": "Was sich bei der Entwicklung von Tomu tut.",
+  "devlog_expand": "Ausklappen",
+  "devlog_collapse": "Einklappen",
+  "devlog_load_older": "Ältere Einträge laden",
+  "devlog_empty": "Noch keine Einträge."
 }

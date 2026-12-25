@@ -28,6 +28,8 @@ export default defineConfig({
           "/datenschutz",
           "/en/legal-notice",
           "/en/privacy",
+          "/devlog",
+          "/en/devlog",
           "/bar",
           "/sitemap.xml",
         ],
