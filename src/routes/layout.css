@@ -440,6 +440,26 @@
 .metro details[open] :is(.excerpt, .when-closed) {
   display: none;
 }
+/* A post unrolls and rolls up. `interpolate-size` lets the height run to `auto`; a browser without it (or without
+   `::details-content`) opens at once, as before. */
+.metro details {
+  interpolate-size: allow-keywords;
+}
+.metro details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    content-visibility 280ms allow-discrete;
+}
+.metro details[open]::details-content {
+  block-size: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .metro details::details-content {
+    transition: none;
+  }
+}
 .metro summary:focus-visible {
   outline: 3px solid var(--ring);
   outline-offset: 3px;

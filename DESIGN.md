@@ -363,5 +363,5 @@ A 3.25rem red dome with the Magnet shadow. It sits on the top edge of every pinn
 - **Don't** use red for buttons, headings or fills. Red belongs to the magnet, the key, the status dot, the caret and the focus ring.
 - **Don't** add cream tints, grain or noise. The only surface pattern is the ruled lines on the demo slip.
 - **Don't** put shadows on anything that isn't pinned to the door.
-- **Don't** loop motion or animate anything other than the pen and the header menus.
+- **Don't** loop motion or animate anything other than the pen, the header menus and the unrolling of a dev log post.
 - **Don't** add a theme switcher. The mode follows the OS.
