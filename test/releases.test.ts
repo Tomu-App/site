@@ -7,7 +7,7 @@ const T = 1_800_000_000_000;
 const db = getDb(env.DB);
 
 function gh(tag: string, over: Record<string, unknown> = {}) {
-  const apk = `tomu-${tag.replace("android-v", "")}.apk`;
+  const apk = `tomu-${tag.replace("v", "")}.apk`;
   return {
     tag_name: tag,
     draft: false,
@@ -39,26 +39,31 @@ beforeEach(async () => {
 });
 
 describe("pickRelease", () => {
-  it("picks the highest published android release", () => {
-    const picked = pickRelease([gh("android-v1.2.0"), gh("android-v1.10.0"), gh("v9.0.0")]);
+  it("picks the highest published release with an APK", () => {
+    const picked = pickRelease([
+      gh("v1.2.0"),
+      gh("v1.10.0"),
+      gh("android-v9.0.0"),
+      gh("v0.4.0", { assets: [] }),
+    ]);
     expect(picked).toEqual({
       version: "1.10.0",
       versionCode: 11000,
       date: "2026-12-20T10:00:00Z",
       apkUrl: "https://example.com/tomu-1.10.0.apk",
       size: 1234,
-      releaseUrl: "https://github.com/Tomu-App/app/releases/tag/android-v1.10.0",
+      releaseUrl: "https://github.com/Tomu-App/app/releases/tag/v1.10.0",
       notes: "- notes",
     });
   });
 
   it("ignores drafts, pre-releases and releases without their APK", () => {
     const list = [
-      gh("android-v1.0.0", { draft: true }),
-      gh("android-v1.1.0", { prerelease: true }),
-      gh("android-v2.0.0-rc1"),
-      gh("android-v1.100.0"),
-      gh("android-v1.3.0", { assets: [{ name: "other.apk", size: 1, browser_download_url: "x" }] }),
+      gh("v1.0.0", { draft: true }),
+      gh("v1.1.0", { prerelease: true }),
+      gh("v2.0.0-rc1"),
+      gh("v1.100.0"),
+      gh("v1.3.0", { assets: [{ name: "other.apk", size: 1, browser_download_url: "x" }] }),
     ];
     expect(pickRelease(list)).toBeNull();
   });
@@ -78,7 +83,7 @@ describe("latestRelease", () => {
   });
 
   it("answers from the cache for 15 minutes", async () => {
-    const fetcher = answer([gh("android-v1.0.0")]);
+    const fetcher = answer([gh("v1.0.0")]);
     await call(T, fetcher);
     const { release } = await call(T + 899_000, fetcher);
     expect(release?.version).toBe("1.0.0");
@@ -86,8 +91,8 @@ describe("latestRelease", () => {
   });
 
   it("serves the old answer and refreshes behind it", async () => {
-    await call(T, answer([gh("android-v1.0.0")]));
-    const stale = await call(T + 900_001, answer([gh("android-v1.1.0")]));
+    await call(T, answer([gh("v1.0.0")]));
+    const stale = await call(T + 900_001, answer([gh("v1.1.0")]));
     expect(stale.release?.version).toBe("1.0.0");
     await stale.deferred;
     const next = await call(T + 900_002, answer([]));
@@ -95,7 +100,7 @@ describe("latestRelease", () => {
   });
 
   it("keeps the last good release when GitHub fails", async () => {
-    await call(T, answer([gh("android-v1.0.0")]));
+    await call(T, answer([gh("v1.0.0")]));
     const failures = [
       answer({ message: "rate limit" }, 403),
       vi.fn<typeof fetch>(async () => {
@@ -122,7 +127,7 @@ describe("latestRelease", () => {
   });
 
   it("forgets a release that was withdrawn", async () => {
-    await call(T, answer([gh("android-v1.0.0")]));
+    await call(T, answer([gh("v1.0.0")]));
     await (
       await call(T + 900_001, answer([]))
     ).deferred;

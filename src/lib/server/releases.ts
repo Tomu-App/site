@@ -27,7 +27,7 @@ const githubRelease = z.object({
   assets: z.array(z.object({ name: z.string(), size: z.number(), browser_download_url: z.string() })),
 });
 
-/** The highest published `android-vX.Y.Z` release that has its APK. */
+/** The highest published `vX.Y.Z` release that has its APK. Web, server and Android share the version. */
 export function pickRelease(list: unknown): AndroidRelease | null {
   if (!Array.isArray(list)) return null;
   let best: AndroidRelease | null = null;
@@ -35,7 +35,7 @@ export function pickRelease(list: unknown): AndroidRelease | null {
     const parsed = githubRelease.safeParse(item);
     if (!parsed.success || parsed.data.draft || parsed.data.prerelease) continue;
     const release = parsed.data;
-    const match = /^android-v(\d+)\.(\d+)\.(\d+)$/.exec(release.tag_name);
+    const match = /^v(\d+)\.(\d+)\.(\d+)$/.exec(release.tag_name);
     if (!match) continue;
     const [major, minor, patch] = match.slice(1).map(Number);
     if (minor > 99 || patch > 99) continue;
