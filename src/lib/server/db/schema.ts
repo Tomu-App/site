@@ -13,3 +13,10 @@ export const subscribers = sqliteTable("subscribers", {
   mailWindowStart: integer("mail_window_start"),
   mailWindowCount: integer("mail_window_count").notNull().default(0),
 });
+
+/** The last answer from GitHub about releases, one row per app. */
+export const releaseCache = sqliteTable("release_cache", {
+  id: text("id").primaryKey(),
+  data: text("data").notNull(),
+  checkedAt: integer("checked_at").notNull(),
+});
