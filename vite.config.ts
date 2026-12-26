@@ -100,9 +100,16 @@ export default defineConfig({
           ],
         },
         // Everything else (/api/*, assets) passes through; only English gets the prefix.
-        // Two patterns because `de` must not swallow `/en/...` when de-localizing.
-        { pattern: "/:path(.*)?", localized: [["en", "/en/:path(.*)?"]] },
-        { pattern: "/:path(.*)?", localized: [["de", "/:path(.*)?"]] },
+        // `en` must stay first, or the `de` catch-all swallows `/en/...` when de-localizing.
+        // Both locales share one entry: split into two, Paraglide found no `de` target for `/en/devlog`
+        // and the "Deutsch" link stubbornly pointed back to English.
+        {
+          pattern: "/:path(.*)?",
+          localized: [
+            ["en", "/en/:path(.*)?"],
+            ["de", "/:path(.*)?"],
+          ],
+        },
       ],
     }),
   ],
