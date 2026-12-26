@@ -5,8 +5,7 @@ CMS.init({
       name: "github",
       repo: "Tomu-App/site",
       branch: "main",
-      base_url: location.origin,
-      auth_endpoint: "api/cms/auth",
+      auth_methods: ["token"], // no OAuth: see "Dev-Log-Editor" in README.md
     },
     site_url: "https://tomu.foo",
     display_url: "https://tomu.foo/devlog",

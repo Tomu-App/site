@@ -10,7 +10,7 @@ Every user-facing change adds an entry under `[Unreleased]` in the matching cate
 
 - Sitemap at `/sitemap.xml` with both language versions of every page, referenced from `robots.txt`.
 - Dev log at `/devlog` with RSS feeds in German and English.
-- Editor for dev log entries at `/admin/`, with GitHub sign-in.
+- Editor for dev log entries at `/admin/`, with sign-in by GitHub access token.
 
 ### Changed
 

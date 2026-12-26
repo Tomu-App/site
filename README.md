@@ -49,12 +49,22 @@ Wer lokal einen Produktions-Build prüfen will: `REQUIRE_PROD_CONFIG=1 TURNSTILE
 
 ## Dev-Log-Editor (`/admin`)
 
-Sveltia CMS mit GitHub-Anmeldung. Speichern im CMS committet direkt auf `main` und löst damit den Deploy aus; das dürfen nur Admins (Ausnahme im Branch-Ruleset).
+Sveltia CMS mit Anmeldung per GitHub-Zugriffstoken. Speichern im CMS committet direkt auf `main` und löst damit den Deploy aus; das dürfen nur Admins (Ausnahme im Branch-Ruleset).
 
-1. Unter GitHub, Settings, Developer settings eine OAuth-App anlegen, Callback-URL `https://tomu.foo/api/cms/callback`.
-2. `pnpm exec wrangler secret put GITHUB_CLIENT_ID` und `pnpm exec wrangler secret put GITHUB_CLIENT_SECRET` ausführen, und zwar **vor** dem ersten Deploy mit dem Editor, sonst schlägt dieser fehl.
+1. Unter <https://github.com/settings/personal-access-tokens/new> ein Fine-grained Token anlegen: Resource owner `Tomu-App`, nur das Repository `site`. Repository permissions:
 
-Lokal braucht es eine zweite OAuth-App mit Callback `http://localhost:5173/api/cms/callback`, deren Werte in `.env.local` stehen. Den Editor dann unter `http://localhost:5173/admin/index.html` öffnen. Auch lokal gespeicherte Beiträge landen auf `main`.
+   | Berechtigung | Zugriff        | Wofür                        |
+   | ------------ | -------------- | ---------------------------- |
+   | Contents     | Read and write | Beiträge lesen und committen |
+   | Metadata     | Read-only      | setzt GitHub automatisch     |
+
+   Mehr braucht es nicht, auch keine Organization permissions. Pull requests wäre erst für den Editorial Workflow von Sveltia nötig.
+
+2. Im Editor „Mit Zugriffstoken anmelden“ wählen und das Token einfügen. Es bleibt im Local Storage des Browsers.
+
+Lokal läuft der Editor unter `http://localhost:5173/admin/index.html`. Auch dort gespeicherte Beiträge landen auf `main`.
+
+Warum kein „Mit GitHub anmelden“: Vom Worker auf `tomu.foo` beantwortet GitHub den Token-Tausch mit 525 ([workerd#7042](https://github.com/cloudflare/workerd/issues/7042)).
 
 ## Mitwirken
 
