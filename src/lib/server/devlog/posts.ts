@@ -21,11 +21,12 @@ openExternalLinksInNewTab(md);
 export function excerpt(markdown: string, max = 256): { text: string; long: boolean } {
   const plain = md
     .parse(markdown, {})
-    .filter((token) => token.type === "inline")
+    .filter((token) => ["inline", "fence", "code_block"].includes(token.type))
     .map((token) =>
-      (token.children ?? [])
+      // Code blocks have no children, only content.
+      (token.children ?? [token])
         .map((child) => {
-          if (child.type === "text" || child.type === "code_inline") return child.content;
+          if (["text", "code_inline", "fence", "code_block"].includes(child.type)) return child.content;
           return child.type.endsWith("break") ? " " : "";
         })
         .join(""),

@@ -27,10 +27,12 @@
   async function loadOlder() {
     if (loading || !more) return false;
     loading = true;
+    const locale = getLocale();
     try {
-      const response = await fetch(`/devlog/older/${getLocale()}/${loaded + 2}.json`);
+      const response = await fetch(`/devlog/older/${locale}/${loaded + 2}.json`);
       if (!response.ok) return false;
       const chunk: typeof data.posts = await response.json();
+      if (locale !== getLocale()) return false; // Switched meanwhile: wrong language.
       older = [...older, ...chunk.filter((c) => !older.some((o) => o.slug === c.slug))];
       loaded += 1;
       return true;
@@ -79,7 +81,7 @@
       {#each posts as post (post.slug)}
         <li id={post.slug}>
           <time datetime={post.date} class="text-door-muted">{format.format(new Date(post.date))}</time>
-          <h2 class="text-2xl leading-tight font-bold">{post.title}</h2>
+          <h2 class="text-2xl leading-tight font-bold wrap-break-word hyphens-auto">{post.title}</h2>
           {#if post.long}
             <details>
               <summary>

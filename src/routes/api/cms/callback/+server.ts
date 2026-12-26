@@ -19,9 +19,10 @@ export const GET = async ({ url, cookies }) => {
       },
     });
 
-  if (!code || !state || !expected || state !== expected) {
-    return respond(400, { error: "Invalid or expired sign-in attempt. Please try again." });
-  }
+  const invalid = { error: "Invalid or expired sign-in attempt. Please try again." };
+  if (!state || !expected || state !== expected) return respond(400, invalid);
+  if (url.searchParams.get("error") === "access_denied") return respond(400, { error: "Sign-in cancelled." });
+  if (!code) return respond(400, invalid);
   try {
     return respond(200, { token: await exchangeCode(env.GITHUB_CLIENT_ID, env.GITHUB_CLIENT_SECRET, code) });
   } catch (err) {

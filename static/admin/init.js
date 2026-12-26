@@ -37,7 +37,13 @@ CMS.init({
             i18n: "duplicate",
           },
           { name: "draft", label: "Draft", widget: "boolean", default: true, i18n: "duplicate" },
-          { name: "body", label: "Body", widget: "markdown", i18n: true },
+          {
+            name: "body",
+            label: "Body",
+            widget: "markdown",
+            i18n: true,
+            editor_components: ["code-block"], // leaves out images, the dev log has none
+          },
         ],
       },
     ],

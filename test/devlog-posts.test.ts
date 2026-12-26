@@ -34,6 +34,8 @@ describe("dev log posts", () => {
       text: "Head link bold",
       long: false,
     });
+    // A long code block has to make the post collapsible too.
+    expect(excerpt("Short\n\n```\n" + "code ".repeat(100) + "\n```").long).toBe(true);
     expect(excerpt("word ".repeat(100))).toEqual({ text: "word ".repeat(51).trim() + " …", long: true });
   });
 });

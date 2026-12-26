@@ -5,10 +5,15 @@
   import LanguageSwitcher from "#lib/components/LanguageSwitcher.svelte";
   import Logo from "#lib/components/Logo.svelte";
   import * as m from "#lib/paraglide/messages.js";
-  import { baseLocale, localizeHref, locales } from "#lib/paraglide/runtime.js";
+  import { baseLocale, getLocale, localizeHref, locales } from "#lib/paraglide/runtime.js";
   import { APP_URL, SITE_ORIGIN } from "#lib/site.ts";
 
   let { children } = $props();
+
+  // The server sets <html lang> only once, a client-side language switch has to follow up.
+  $effect(() => {
+    document.documentElement.lang = getLocale();
+  });
 
   const navLink =
     "flex min-h-12 items-center rounded-lg px-2 text-base font-semibold text-door-ink sm:px-4 sm:text-lg";
