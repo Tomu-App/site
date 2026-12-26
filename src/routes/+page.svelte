@@ -3,6 +3,7 @@
   import LabelTag from "#lib/components/LabelTag.svelte";
   import SignupForm from "#lib/components/SignupForm.svelte";
   import * as m from "#lib/paraglide/messages.js";
+  import { localizeHref } from "#lib/paraglide/runtime.js";
   import { APP_URL } from "#lib/site.ts";
 
   const points = [
@@ -22,13 +23,14 @@
     <section class="hero pt-8 pb-20 sm:pt-12 lg:pb-28">
       <div class="pitch">
         <h1 class="pitch-text font-bold">{m.home_pitch()}</h1>
+        <p class="mt-4 max-w-[34ch] text-xl">{m.home_lead()}</p>
         <p class="mt-5 flex max-w-[34ch] items-baseline gap-3 text-xl text-door-muted">
           <span class="status-dot" aria-hidden="true"></span>
           <span>{m.home_status()}</span>
         </p>
-        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <a href={APP_URL} class="btn-action w-full sm:w-auto">{m.app_open()}</a>
-          <span class="beta-badge">{m.app_beta_badge()}</span>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href={localizeHref("/download")} class="btn-action w-full sm:w-auto">{m.hero_android()}</a>
+          <a href={APP_URL} class="btn-outline w-full sm:w-auto">{m.hero_web()}</a>
         </div>
       </div>
       <div class="note-col">
@@ -123,21 +125,7 @@
     font-size: clamp(2.1rem, 1.3rem + 2.4vw, 3.1rem);
     line-height: 1.08;
     letter-spacing: -0.015em;
-    max-width: 20ch;
-  }
-  /* Beta marker beside the app link: an outlined pill in door ink (red stays with the magnet). */
-  .beta-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.1rem 0.75rem;
-    border: 2px solid var(--door-ink);
-    border-radius: 999px;
-    color: var(--door-ink);
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.5;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    max-width: 16ch;
   }
   .status-dot {
     flex: none;

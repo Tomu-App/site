@@ -47,6 +47,12 @@ Build-Schutz: Nur der Produktions-Deploy setzt `REQUIRE_PROD_CONFIG=1`. Mit dem 
 
 Wer lokal einen Produktions-Build prüfen will: `REQUIRE_PROD_CONFIG=1 TURNSTILE_SITE_KEY=<key> pnpm build`.
 
+## Android-Release (`/api/android/latest`)
+
+Der Endpunkt liefert die neueste veröffentlichte `vX.Y.Z`-Release von `Tomu-App/app` mit `tomu-X.Y.Z.apk` als JSON, sonst 404. Die letzte gute Antwort liegt in D1. Nach 15 Minuten wird sie im Hintergrund erneuert, und wenn GitHub ausfällt, bleibt sie stehen.
+
+Optional: `pnpm exec wrangler secret put GITHUB_TOKEN` mit einem Fine-grained Token, das nur öffentliche Repositories lesen darf. Ohne Token begrenzt GitHub anonyme Anfragen strenger, und Workers teilen sich Adressen.
+
 ## Dev-Log-Editor (`/admin`)
 
 Sveltia CMS mit Anmeldung per GitHub-Zugriffstoken. Speichern im CMS committet direkt auf `main` und löst damit den Deploy aus; das dürfen nur Admins (Ausnahme im Branch-Ruleset).

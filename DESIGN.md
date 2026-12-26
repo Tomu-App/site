@@ -145,14 +145,14 @@ components:
   checkbox-consent-checked:
     backgroundColor: "{colors.action}"
   language-link:
-    textColor: "{colors.door-muted}"
+    textColor: "{colors.door-ink}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
     padding: "0 1rem"
     height: "3rem"
   language-link-current:
-    backgroundColor: "{colors.door-deep}"
-    textColor: "{colors.door-ink}"
+    backgroundColor: "{colors.action}"
+    textColor: "{colors.action-ink}"
   door-panel:
     backgroundColor: "{colors.door-deep}"
     textColor: "{colors.door-ink}"
@@ -190,7 +190,7 @@ The density is low and the type is big. The root size is 18px (`html { font-size
 
 Motion belongs to the pen alone. A new item writes itself in at ink speed, and a check and strike-through draw on. The finished item then slides down. The sequence plays once when the note scrolls into view, a replay control offers it again, and reduced motion shows the final state. Nothing else on the page moves.
 
-The logo is a placeholder (`src/lib/assets/logo.svg`). The final logo will show a cloud, and it must sit directly on the door ground at the header's top left (rendered 3rem tall), with no plate or frame.
+The logo is a placeholder (`src/lib/assets/logo.svg`). The final logo will show a cloud, and it must sit directly on the door ground at the header's top left (rendered 2.5rem tall), with no plate or frame.
 
 **Key Characteristics:**
 
@@ -212,7 +212,7 @@ The palette is a cool enamel door, white paper, blue ballpoint ink and one red m
 
 ### Secondary
 
-- **Magnet Red** (`magnet`): the fridge magnet. It also colors the status dot before the beta status line, the text caret and, as `ring`, the focus outline. `magnet-light` is the lighter red used for the dark-mode focus ring.
+- **Magnet Red** (`magnet`): the fridge magnet. It also colors the status dot before the status line, the text caret and, as `ring`, the focus outline. `magnet-light` is the lighter red used for the dark-mode focus ring.
 
 ### Neutral
 
@@ -265,7 +265,7 @@ Both families are self-hosted through `@fontsource`. Do not use a CDN.
 
 ## Layout
 
-The layout is one centered column, max 72rem wide, with 1.5rem side gutters (2.5rem from 640px). The header has the logo at left and, at right, the "Tomu öffnen" app link (from 640px; below that the hero button carries it) followed by the language links. The footer has its links above a 2px `door-deep` rule. Sections on the homepage are separated by 2px `door-deep` rules and 5rem of vertical padding (7rem from 1024px).
+The layout is one centered column, max 72rem wide, with 1.5rem side gutters (2.5rem from 640px). The header has the logo at left and, at right, the "Apps" menu, the dev log and the language menu. The footer has its links above a 2px `door-deep` rule. Sections on the homepage are separated by 2px `door-deep` rules and 5rem of vertical padding (7rem from 1024px).
 
 From 1024px the hero is a two-column grid (1.15fr / 1fr, 5rem gap). Pitch and signup sit stacked at left, and the note is pinned at right, offset down by 1.5rem. Below 1024px the order is pitch, signup, then note, so the action stays in the first screen. The note is never wider than 30rem and is centered.
 
@@ -301,7 +301,7 @@ Big, blue and calm: one obvious action per screen.
 - **Primary:** `action` fill, white text, button type, slight lift shadow.
 - **Hover / Focus:** hover darkens to `action-hover` over 160ms ease-out. Active presses down 1px. Focus shows a 3px `ring` outline offset 3px; on paper (anything inside `.slip`) the ring uses `pen` instead, because the dark-mode red ring falls to 2.1:1 on `slip-dark`. Disabled drops to 60% opacity with a progress cursor.
 - **On a slip:** uses `pen` in both modes (see The Slip Stays Paper Rule).
-- **App link:** the hero's "Tomu öffnen" link to the web app is a primary `btn-action` anchor, followed by a "Beta" badge: an outlined `door-ink` pill (2px stroke, 1rem bold uppercase), never red.
+- **App links:** the hero offers the Android app as the primary `btn-action` and the web app as `btn-outline` (same size, 2px `door-ink` stroke, `door-deep` on hover).
 - **Text action:** the replay control is a 3rem-tall underlined text button in `door-ink`. It stays invisible until the demo has finished.
 
 ### Cards / Containers
@@ -323,7 +323,11 @@ There are no cards. Containers are paper pinned with a magnet.
 
 ### Navigation
 
-The language switcher shows plain links (Deutsch / English), each at least 3rem square. Inactive links use `door-muted` and turn to `door-ink` with an underline on hover. The current language sits on a `door-deep` pill. Footer links are underlined `door-ink` text at 1.125rem. Links use a 0.08em underline, thickening to 0.14em on hover.
+Header and footer entries (`nav-item`) are at least 2.75rem tall, without underlines. Hover and the current page sit on a `door-deep` recess. The header holds the logo (2.5rem), the "Apps" menu, the dev log and the language menu. Menu entries (`menu-item`) look alike in both menus: hover turns them paper-light (`slip` with `pen` text), the marked entry (recommended Android app, current language) is filled `action`. Links in running text stay underlined.
+
+Below 40rem the header holds only the logo and a menu button. It opens a `door-deep` sheet from the right (a popover, 250ms) with the apps, the dev log and the languages.
+
+Both menus open on hover (mouse), a click keeps them open, a second click closes. The list flies in from above (180ms) and leaves the same way, without motion under reduced motion.
 
 ### Demo Note (signature)
 
@@ -352,7 +356,7 @@ A 3.25rem red dome with the Magnet shadow. It sits on the top edge of every pinn
 - **Do** keep readable text at 1rem (18px) or larger, and keep every pairing at WCAG 2.2 AA in both modes.
 - **Do** keep the action in the first screen on mobile: pitch, signup, then the note.
 - **Do** give every animation a reduced-motion end state and play signature motion once, with a replay control.
-- **Do** keep the logo replaceable in one file. It sits on the door ground, at 3rem tall.
+- **Do** keep the logo replaceable in one file. It sits on the door ground, at 2.5rem tall.
 
 ### Don't:
 
@@ -361,5 +365,5 @@ A 3.25rem red dome with the Magnet shadow. It sits on the top edge of every pinn
 - **Don't** use red for buttons, headings or fills. Red belongs to the magnet, the key, the status dot, the caret and the focus ring.
 - **Don't** add cream tints, grain or noise. The only surface pattern is the ruled lines on the demo slip.
 - **Don't** put shadows on anything that isn't pinned to the door.
-- **Don't** loop motion or animate anything other than the pen.
+- **Don't** loop motion or animate anything other than the pen, the header menus and the unrolling of a dev log post.
 - **Don't** add a theme switcher. The mode follows the OS.
