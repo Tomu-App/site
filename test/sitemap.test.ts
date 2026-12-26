@@ -34,3 +34,11 @@ describe("buildSitemap", () => {
     expect(xml).not.toContain("<loc>");
   });
 });
+
+describe("download page", () => {
+  it("is listed in both languages", () => {
+    const xml = buildSitemap([page("/download")], localize);
+    expect(xml).toContain("<loc>https://tomu.foo/download</loc>");
+    expect(xml).toContain("<loc>https://tomu.foo/en/download</loc>");
+  });
+});

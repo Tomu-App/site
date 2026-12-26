@@ -53,6 +53,7 @@
   </div>
   <footer class="mx-auto w-full max-w-6xl px-6 pb-10 sm:px-10">
     <nav class="flex flex-wrap gap-x-8 gap-y-3 border-t-2 border-door-deep pt-8 text-lg">
+      <a href={localizeHref("/download")} class="underline">{m.footer_download()}</a>
       <a href={localizeHref("/legal-notice")} class="underline">{m.footer_legal_notice()}</a>
       <a href={localizeHref("/privacy")} class="underline">{m.footer_privacy()}</a>
       <a href="https://github.com/Tomu-App" class="underline" target="_blank" rel="noopener noreferrer"

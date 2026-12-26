@@ -90,5 +90,20 @@
   "devlog_expand": "Expand",
   "devlog_collapse": "Collapse",
   "devlog_load_older": "Load older entries",
-  "devlog_empty": "No entries yet."
+  "devlog_empty": "No entries yet.",
+  "footer_download": "Android app",
+  "download_title": "Tomu for Android",
+  "download_page_title": "Tomu for Android: download",
+  "download_intro": "The app as an APK, straight from us.",
+  "download_version": "Version {version}",
+  "download_requirement": "Android 10 or newer",
+  "download_button": "Download APK",
+  "download_install_title": "How to install it",
+  "download_step_download": "Download the file.",
+  "download_step_open": "Open the file.",
+  "download_step_allow": "Allow this browser to install apps.",
+  "download_step_install": "Install the app.",
+  "download_data_note": "Updating keeps your lists. Uninstalling deletes them.",
+  "download_notes_title": "What is new",
+  "download_coming": "The app is coming."
 }
