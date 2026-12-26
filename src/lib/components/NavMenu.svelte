@@ -34,7 +34,10 @@
   // The pointer crosses a gap between button and list, so leaving waits a moment for it to arrive.
   function onpointerleave(event: PointerEvent) {
     if (event.pointerType !== "mouse") return;
-    leaving = setTimeout(() => set(leaveMenu({ open, byHover })), 200);
+    leaving = setTimeout(() => {
+      // Closing would take the keyboard's focus with it.
+      if (!details.contains(document.activeElement)) set(leaveMenu({ open, byHover }));
+    }, 200);
   }
 
   function onsummaryclick(event: MouseEvent) {
@@ -50,8 +53,9 @@
 
   function onkeydown(event: KeyboardEvent) {
     if (!open || event.key !== "Escape") return;
+    const inside = details.contains(document.activeElement);
     open = false;
-    summary.focus();
+    if (inside) summary.focus();
   }
 
   function onoutsideclick(event: MouseEvent) {

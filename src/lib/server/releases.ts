@@ -88,7 +88,7 @@ async function refresh({ db, now, fetch, token }: Deps) {
     console.error("release check failed", status ?? "no answer");
     await db
       .insert(releaseCache)
-      .values({ id: ID, data: "null", checkedAt: now })
+      .values({ id: ID, data: "", checkedAt: now })
       .onConflictDoUpdate({ target: releaseCache.id, set: { checkedAt: now } });
     return undefined;
   }
@@ -100,9 +100,10 @@ async function refresh({ db, now, fetch, token }: Deps) {
   return release;
 }
 
-export async function latestRelease(deps: Deps): Promise<AndroidRelease | null> {
+/** Null when there is no release; undefined when GitHub has never answered. */
+export async function latestRelease(deps: Deps): Promise<AndroidRelease | null | undefined> {
   const [row] = await deps.db.select().from(releaseCache).where(eq(releaseCache.id, ID));
-  if (!row) return (await refresh(deps)) ?? null;
+  if (!row) return refresh(deps);
   if (deps.now - row.checkedAt >= MAX_AGE) deps.defer(refresh(deps));
-  return JSON.parse(row.data) as AndroidRelease | null;
+  return row.data ? (JSON.parse(row.data) as AndroidRelease | null) : undefined;
 }

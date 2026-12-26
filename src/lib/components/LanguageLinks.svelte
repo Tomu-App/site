@@ -1,9 +1,8 @@
 <script lang="ts">
+  import { languageNames } from "#lib/language-names.ts";
   import { page } from "$app/state";
   import * as m from "#lib/paraglide/messages.js";
   import { getLocale, localizeUrl, locales, setLocale, type Locale } from "#lib/paraglide/runtime.js";
-
-  const names: Record<Locale, () => string> = { de: m.lang_de, en: m.lang_en };
 
   // Plain links so switching works without JavaScript; `href` is the same page in the other language.
   const links = $derived(
@@ -32,7 +31,7 @@
         lang={locale}
         aria-current={locale === getLocale() ? "true" : undefined}
         onclick={(event) => onclick(event, locale)}
-        class="menu-item flex min-h-12 items-center px-4 text-lg font-semibold">{names[locale]()}</a
+        class="menu-item flex min-h-12 items-center px-4 text-lg font-semibold">{languageNames[locale]()}</a
       >
     </li>
   {/each}

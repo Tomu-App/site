@@ -121,9 +121,18 @@ describe("latestRelease", () => {
 
   it("does not ask again right after a failure", async () => {
     const fetcher = answer({}, 500);
-    expect((await call(T, fetcher)).release).toBeNull();
-    expect((await call(T + 1000, fetcher)).release).toBeNull();
+    expect((await call(T, fetcher)).release).toBeUndefined();
+    expect((await call(T + 1000, fetcher)).release).toBeUndefined();
     expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+
+  // "No release" makes an app wait a day, so a failure must not be taken for one.
+  it("tells a failure with nothing cached from having no release", async () => {
+    expect((await call(T, answer({}, 403))).release).toBeUndefined();
+    await (
+      await call(T + 900_001, answer([]))
+    ).deferred;
+    expect((await call(T + 900_002, answer([]))).release).toBeNull();
   });
 
   it("forgets a release that was withdrawn", async () => {

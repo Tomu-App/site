@@ -10,6 +10,7 @@ export const GET = async () => {
     token: env.GITHUB_TOKEN,
     defer: waitUntil,
   });
+  if (release === undefined) return Response.json({ error: "unavailable" }, { status: 503 });
   if (!release) return Response.json({ error: "none" }, { status: 404 });
   const { notes: _, ...latest } = release;
   return Response.json(latest, { headers: { "Cache-Control": "public, max-age=300" } });
