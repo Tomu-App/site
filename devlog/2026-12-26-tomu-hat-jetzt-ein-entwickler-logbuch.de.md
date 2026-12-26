@@ -6,7 +6,7 @@ draft: false
 
 Hallo! Dies ist der erste Eintrag im Tomu-Entwicklerlogbuch.
 
-Ich werde hier schreiben, sobald es Neuigkeiten zu Tomu gibt, zum Beispiel eine Fehlerbehebung oder ein neues Projekt, an dem ich arbeite. Ich habe keinen festen Zeitplan, also erwartet nur ab und zu kurze Beiträge.
+Ich werde hier schreiben, wennes Neuigkeiten zu Tomu gibt, wie Fehlerbehebungen oder neue Funktionen. Ich habe keinen festen Zeitplan, also erwartet nur ab und zu kurze Beiträge.
 
 Falls du neu hier bist: Tomu ist eine gemeinsame Liste für Familie, Mitbewohner und Freunde. Du teilst einen Link, und alle sehen Änderungen sofort. Du brauchst kein Konto, und niemand sonst kann mitlesen.
 
