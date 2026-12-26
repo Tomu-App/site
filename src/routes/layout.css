@@ -406,6 +406,31 @@
   border-radius: 0.5rem;
   font-weight: 700;
 }
+/* Expand and collapse are words with a chevron, not slabs: they come once per post. Still tall enough for a finger. */
+.metro summary .toggle {
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  margin: 0.25rem 0 0 -0.5rem;
+  padding: 0 0.5rem;
+  border: 0;
+  transition: background-color 160ms ease-out;
+}
+.metro summary .toggle::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  translate: 0 -0.15rem;
+  rotate: 45deg;
+}
+.metro summary .when-open::after {
+  translate: 0 0.1rem;
+  rotate: -135deg;
+}
+.metro summary:hover .toggle {
+  background: var(--door-deep);
+}
 .metro .terminus .toggle {
   margin-top: 0;
   cursor: pointer;
