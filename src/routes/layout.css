@@ -218,14 +218,14 @@
   .menu::details-content {
     transition: content-visibility 180ms allow-discrete;
   }
-  .menu > ul {
+  .menu > div {
     opacity: 0;
     translate: 0 -0.75rem;
     transition:
       opacity 180ms ease-out,
       translate 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .menu[open] > ul {
+  .menu[open] > div {
     opacity: 1;
     translate: 0;
     @starting-style {
@@ -235,7 +235,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .menu::details-content,
-    .menu > ul {
+    .menu > div {
       transition: none;
     }
   }
@@ -258,6 +258,52 @@
   .menu-item.menu-item:hover {
     background: var(--slip);
     color: var(--pen);
+  }
+
+  /* The phone's menu: a sheet from the right. `display` and `overlay` are held back until it has slid out again. */
+  .sheet {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(19rem, 85vw);
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0.75rem;
+    overflow-y: auto;
+    border: 0;
+    border-left: 2px solid var(--field-line);
+    background: var(--door-deep);
+    color: var(--door-ink);
+    translate: 100% 0;
+    transition:
+      translate 250ms cubic-bezier(0.22, 1, 0.36, 1),
+      overlay 250ms allow-discrete,
+      display 250ms allow-discrete;
+  }
+  .sheet:popover-open {
+    translate: 0;
+    @starting-style {
+      translate: 100% 0;
+    }
+  }
+  .sheet::backdrop {
+    background: rgb(0 0 0 / 0);
+    transition:
+      background-color 250ms ease-out,
+      overlay 250ms allow-discrete,
+      display 250ms allow-discrete;
+  }
+  .sheet:popover-open::backdrop {
+    background: rgb(0 0 0 / 0.5);
+    @starting-style {
+      background: rgb(0 0 0 / 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sheet,
+    .sheet::backdrop {
+      transition: none;
+    }
   }
 
   /* The second action beside .btn-action: same size, outlined. */

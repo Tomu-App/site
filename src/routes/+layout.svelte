@@ -5,6 +5,7 @@
   import AppsMenu from "#lib/components/AppsMenu.svelte";
   import LanguageSwitcher from "#lib/components/LanguageSwitcher.svelte";
   import Logo from "#lib/components/Logo.svelte";
+  import NavSheet from "#lib/components/NavSheet.svelte";
   import * as m from "#lib/paraglide/messages.js";
   import { baseLocale, getLocale, localizeHref, locales } from "#lib/paraglide/runtime.js";
   import { SITE_ORIGIN } from "#lib/site.ts";
@@ -36,7 +37,7 @@
 <div class="flex min-h-screen flex-col">
   <header class="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-6 pt-3 sm:px-10 sm:pt-4">
     <a href={localizeHref("/")} class="inline-block"><Logo /></a>
-    <div class="relative flex items-center justify-end sm:static sm:gap-1">
+    <div class="hidden items-center justify-end gap-1 sm:flex">
       <AppsMenu />
       <a
         href={localizeHref("/devlog")}
@@ -45,6 +46,7 @@
       >
       <LanguageSwitcher />
     </div>
+    <NavSheet />
   </header>
   <div class="flex-1">
     {@render children()}

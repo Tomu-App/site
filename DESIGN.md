@@ -325,6 +325,8 @@ There are no cards. Containers are paper pinned with a magnet.
 
 Header and footer entries (`nav-item`) are at least 2.75rem tall, without underlines. Hover and the current page sit on a `door-deep` recess. The header holds the logo (2.5rem), the "Apps" menu, the dev log and the language menu. Menu entries (`menu-item`) look alike in both menus: hover turns them paper-light (`slip` with `pen` text), the marked entry (recommended Android app, current language) is filled `action`. Links in running text stay underlined.
 
+Below 40rem the header holds only the logo and a menu button. It opens a `door-deep` sheet from the right (a popover, 250ms) with the apps, the dev log and the languages.
+
 Both menus open on hover (mouse), a click keeps them open, a second click closes. The list flies in from above (180ms) and leaves the same way, without motion under reduced motion.
 
 ### Demo Note (signature)

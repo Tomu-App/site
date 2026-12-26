@@ -112,5 +112,7 @@
   "apps_web": "Web-App",
   "apps_web_hint": "Läuft im Browser",
   "hero_android": "Android-App holen",
-  "hero_web": "Im Browser nutzen"
+  "hero_web": "Im Browser nutzen",
+  "nav_menu": "Menü",
+  "nav_close": "Schließen"
 }
