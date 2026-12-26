@@ -11,10 +11,14 @@ Every user-facing change adds an entry under `[Unreleased]` in the matching cate
 - Sitemap at `/sitemap.xml` with both language versions of every page, referenced from `robots.txt`.
 - Dev log at `/devlog` with RSS feeds in German and English.
 - Editor for dev log entries at `/admin/`, with sign-in by GitHub access token.
+- Download page for the Android app at `/download`, and `/api/android/latest` for its update check.
+- "Apps" menu in the header; on phones the navigation is a sheet from the right.
 
 ### Changed
 
-- Header with three items and a language dropdown.
+- Smaller header; menus open on hover and fly in.
+- New home page headline and hero, with the Android app as the recommended one. Tomu is no longer called a beta.
+- Slimmer, animated expand and collapse in the dev log.
 - Privacy policy covers the dev log editor.
 
 ### Fixed
