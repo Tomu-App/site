@@ -1,4 +1,6 @@
 <script lang="ts">
+  import LinkPreview from "#lib/components/LinkPreview.svelte";
+  import { linkButtons, textDisplay } from "#lib/link-preview.ts";
   import * as m from "#lib/paraglide/messages.js";
   import { getLocale } from "#lib/paraglide/runtime.js";
 
@@ -11,12 +13,25 @@
   const megabytes = $derived(
     new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
   );
+
+  const embed = $derived.by(() => {
+    const heading = `# ${m.download_title()}`;
+    const release = data.release;
+    if (!release) return [textDisplay(`${heading}\n${m.download_coming()}`)];
+    const version = m.download_version({ version: release.version });
+    return [
+      textDisplay(`${heading}\n${version} · ${megabytes.format(release.size / 1_000_000)} MB`),
+      linkButtons([{ label: m.download_button(), url: release.apkUrl }]),
+    ];
+  });
 </script>
 
 <svelte:head>
   <title>{m.download_page_title()}</title>
   <meta name="description" content={m.download_intro()} />
 </svelte:head>
+
+<LinkPreview title={m.download_page_title()} description={m.download_intro()} components={embed} />
 
 <main class="mx-auto w-full max-w-3xl px-6 pt-12 pb-20 sm:px-10">
   <h1 class="text-4xl font-bold">{m.download_title()}</h1>

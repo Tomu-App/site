@@ -1,10 +1,12 @@
 <script lang="ts">
   import FridgeNote from "#lib/components/FridgeNote.svelte";
   import LabelTag from "#lib/components/LabelTag.svelte";
+  import LinkPreview from "#lib/components/LinkPreview.svelte";
   import SignupForm from "#lib/components/SignupForm.svelte";
+  import { gallery, linkButtons } from "#lib/link-preview.ts";
   import * as m from "#lib/paraglide/messages.js";
-  import { localizeHref } from "#lib/paraglide/runtime.js";
-  import { APP_URL } from "#lib/site.ts";
+  import { getLocale, localizeHref } from "#lib/paraglide/runtime.js";
+  import { APP_URL, SITE_ORIGIN } from "#lib/site.ts";
 
   const points = [
     { title: m.home_point_1_title, text: m.home_point_1_text },
@@ -17,6 +19,18 @@
   <title>{m.site_title()}</title>
   <meta name="description" content={m.site_description()} />
 </svelte:head>
+
+<LinkPreview
+  title={m.site_title()}
+  description={m.site_description()}
+  components={[
+    gallery(`${SITE_ORIGIN}/banner-${getLocale()}.png`, m.site_title()),
+    linkButtons([
+      { label: m.hero_android(), url: SITE_ORIGIN + localizeHref("/download") },
+      { label: m.hero_web(), url: APP_URL },
+    ]),
+  ]}
+/>
 
 <div class="mx-auto max-w-6xl px-6 sm:px-10">
   <main>

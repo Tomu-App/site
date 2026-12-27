@@ -1,7 +1,10 @@
 <script lang="ts">
   import { onMount, tick } from "svelte";
+  import LinkPreview from "#lib/components/LinkPreview.svelte";
+  import { linkButtons, postList, textDisplay } from "#lib/link-preview.ts";
   import * as m from "#lib/paraglide/messages.js";
   import { getLocale, localizeHref } from "#lib/paraglide/runtime.js";
+  import { SITE_ORIGIN } from "#lib/site.ts";
 
   let { data } = $props();
 
@@ -23,6 +26,19 @@
       timeZone: "Europe/Berlin",
     }),
   );
+
+  const embed = $derived.by(() => {
+    const url = SITE_ORIGIN + localizeHref("/devlog");
+    const newest = data.posts.map((post) => ({
+      title: post.title,
+      date: format.format(new Date(post.date)),
+      url: `${url}#${post.slug}`,
+    }));
+    return [
+      textDisplay(`# ${m.devlog_title()}\n${postList(newest) || m.devlog_empty()}`),
+      linkButtons([{ label: m.devlog_all(), url }]),
+    ];
+  });
 
   async function loadOlder() {
     if (loading || !more) return false;
@@ -68,6 +84,8 @@
   <meta name="description" content={m.devlog_intro()} />
   <link rel="alternate" type="application/rss+xml" title={m.devlog_page_title()} href={feedHref} />
 </svelte:head>
+
+<LinkPreview title={m.devlog_page_title()} description={m.devlog_intro()} components={embed} />
 
 <main class="mx-auto w-full max-w-6xl px-6 pt-12 pb-20 sm:px-10">
   <h1 class="text-4xl font-bold">{m.devlog_title()}</h1>
