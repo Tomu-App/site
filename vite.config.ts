@@ -36,6 +36,8 @@ export default defineConfig({
           "/en/devlog",
           "/devlog/feed.xml",
           "/en/devlog/feed.xml",
+          "/download/android-test",
+          "/en/download/android-test",
           "/bar",
           "/sitemap.xml",
         ],

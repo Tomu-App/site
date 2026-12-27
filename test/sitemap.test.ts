@@ -41,4 +41,10 @@ describe("download page", () => {
     expect(xml).toContain("<loc>https://tomu.foo/download</loc>");
     expect(xml).toContain("<loc>https://tomu.foo/en/download</loc>");
   });
+
+  it("lists the Android test page in both languages", () => {
+    const xml = buildSitemap([page("/download/android-test")], localize);
+    expect(xml).toContain("<loc>https://tomu.foo/download/android-test</loc>");
+    expect(xml).toContain("<loc>https://tomu.foo/en/download/android-test</loc>");
+  });
 });

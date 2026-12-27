@@ -163,26 +163,7 @@
     }
   }
   .steps {
-    counter-reset: step;
     max-width: 34ch;
-  }
-  .steps li {
-    position: relative;
-    padding-left: 3.25rem;
-    counter-increment: step;
-  }
-  .steps li::before {
-    content: counter(step);
-    position: absolute;
-    left: 0;
-    top: 0.1rem;
-    display: grid;
-    place-items: center;
-    width: 2.1rem;
-    height: 2.1rem;
-    border-radius: 999px;
-    background: var(--door-deep);
-    font-weight: 700;
   }
   .share-demo {
     width: min(100%, 28rem);
