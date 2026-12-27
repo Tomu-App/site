@@ -49,9 +49,9 @@ Wer lokal einen Produktions-Build prüfen will: `REQUIRE_PROD_CONFIG=1 TURNSTILE
 
 ## Android-Release (`/api/android/latest`)
 
-Der Endpunkt liefert die neueste veröffentlichte `vX.Y.Z`-Release von `Tomu-App/app` mit `tomu-X.Y.Z.apk` als JSON. Gibt es keine, antwortet er mit 404. Schlägt die Abfrage bei GitHub fehl und ist noch keine Antwort gespeichert, antwortet er mit 503. Die letzte gute Antwort liegt in D1. Nach 15 Minuten wird sie im Hintergrund erneuert, und wenn GitHub ausfällt, bleibt sie stehen.
+Beim Bauen fragt die Seite GitHub nach der neuesten veröffentlichten `vX.Y.Z`-Release von `Tomu-App/app` mit `tomu-X.Y.Z.apk` und baut sie fest ein. Der Endpunkt liefert sie als JSON, gibt es keine, antwortet er mit 404. Antwortet GitHub nicht, bricht der Produktions-Build ab und der bisherige Stand bleibt live.
 
-Optional: `pnpm exec wrangler secret put GITHUB_TOKEN` mit einem Fine-grained Token, das nur öffentliche Repositories lesen darf. Ohne Token begrenzt GitHub anonyme Anfragen strenger, und Workers teilen sich Adressen.
+Nach einem Release startet die Release-Pipeline der App den Deploy. Wird eine Release von Hand geändert oder zurückgezogen, den Workflow `Deploy` selbst starten: `gh workflow run deploy.yml`.
 
 ## Dev-Log-Editor (`/admin`)
 

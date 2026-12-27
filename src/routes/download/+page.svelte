@@ -43,9 +43,7 @@
     <h2 class="mt-12 text-2xl font-bold">{m.download_notes_title()}</h2>
     <!-- eslint-disable-next-line svelte/no-at-html-tags -->
     <div class="legal mt-3">{@html release.notes}</div>
-  {:else if data.release === null}
-    <p class="mt-10 text-lg">{m.download_coming()}</p>
   {:else}
-    <p class="mt-10 text-lg">{m.download_unavailable()}</p>
+    <p class="mt-10 text-lg">{m.download_coming()}</p>
   {/if}
 </main>

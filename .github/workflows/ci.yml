@@ -19,5 +19,7 @@ jobs:
           require-lockfile: true
       - run: pnpm lint
       - run: pnpm build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: pnpm check
       - run: pnpm test

@@ -3,6 +3,8 @@ name: Deploy
 on:
   push:
     branches: [main]
+  # The app's Android release starts this, so the download page picks up the new APK.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -31,6 +33,7 @@ jobs:
         env:
           REQUIRE_PROD_CONFIG: "1"
           TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Apply D1 migrations
         run: pnpm exec wrangler d1 migrations apply DB --remote
         env:

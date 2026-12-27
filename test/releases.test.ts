@@ -1,10 +1,5 @@
-import { env } from "cloudflare:workers";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { getDb } from "../src/lib/server/db/index";
-import { latestRelease, pickRelease } from "../src/lib/server/releases";
-
-const T = 1_800_000_000_000;
-const db = getDb(env.DB);
+import { describe, expect, it, vi } from "vitest";
+import { fetchRelease, pickRelease } from "../src/lib/server/releases";
 
 function gh(tag: string, over: Record<string, unknown> = {}) {
   const apk = `tomu-${tag.replace("v", "")}.apk`;
@@ -22,21 +17,6 @@ function gh(tag: string, over: Record<string, unknown> = {}) {
 
 const answer = (body: unknown, status = 200) =>
   vi.fn<typeof fetch>(async () => Response.json(body, { status }));
-
-async function call(now: number, fetcher: typeof fetch) {
-  const deferred: Promise<unknown>[] = [];
-  const release = await latestRelease({
-    db,
-    now,
-    fetch: fetcher,
-    defer: (p) => deferred.push(p),
-  });
-  return { release, deferred: Promise.all(deferred) };
-}
-
-beforeEach(async () => {
-  await env.DB.prepare("delete from release_cache").run();
-});
 
 describe("pickRelease", () => {
   it("picks the highest published release with an APK", () => {
@@ -69,10 +49,10 @@ describe("pickRelease", () => {
   });
 });
 
-describe("latestRelease", () => {
+describe("fetchRelease", () => {
   it("asks GitHub with a user agent and, if set, the token", async () => {
     const fetcher = answer([]);
-    await latestRelease({ db, now: T, fetch: fetcher, token: "t0k", defer: () => {} });
+    await fetchRelease(fetcher, "t0k");
     const [url, init] = fetcher.mock.calls[0];
     expect(url).toBe("https://api.github.com/repos/Tomu-App/app/releases?per_page=100");
     expect(init?.headers).toEqual({
@@ -82,81 +62,14 @@ describe("latestRelease", () => {
     });
   });
 
-  it("answers from the cache for 15 minutes", async () => {
-    const fetcher = answer([gh("v1.0.0")]);
-    await call(T, fetcher);
-    const { release } = await call(T + 899_000, fetcher);
-    expect(release?.version).toBe("1.0.0");
-    expect(fetcher).toHaveBeenCalledTimes(1);
+  it("answers null when there is no release", async () => {
+    expect(await fetchRelease(answer([]))).toBeNull();
   });
 
-  it("serves the old answer and refreshes behind it", async () => {
-    await call(T, answer([gh("v1.0.0")]));
-    const stale = await call(T + 900_001, answer([gh("v1.1.0")]));
-    expect(stale.release?.version).toBe("1.0.0");
-    await stale.deferred;
-    const next = await call(T + 900_002, answer([]));
-    expect(next.release?.version).toBe("1.1.0");
-  });
-
-  it("keeps the last good release when GitHub fails", async () => {
-    await call(T, answer([gh("v1.0.0")]));
-    const failures = [
-      answer({ message: "rate limit" }, 403),
-      vi.fn<typeof fetch>(async () => {
-        throw new Error("down");
-      }),
-      answer({}),
-    ];
-    let now = T;
-    for (const failure of failures) {
-      now += 900_001;
-      const { release, deferred } = await call(now, failure);
-      await deferred;
-      expect(failure).toHaveBeenCalledTimes(1);
-      expect(release?.version).toBe("1.0.0");
-    }
-    expect((await call(now + 1, answer([]))).release?.version).toBe("1.0.0");
-  });
-
-  it("does not ask again right after a failure", async () => {
-    const fetcher = answer({}, 500);
-    expect((await call(T, fetcher)).release).toBeUndefined();
-    expect((await call(T + 1000, fetcher)).release).toBeUndefined();
-    expect(fetcher).toHaveBeenCalledTimes(1);
-  });
-
-  // "No release" makes an app wait a day, so a failure must not be taken for one.
-  it("tells a failure with nothing cached from having no release", async () => {
-    expect((await call(T, answer({}, 403))).release).toBeUndefined();
-    await (
-      await call(T + 900_001, answer([]))
-    ).deferred;
-    expect((await call(T + 900_002, answer([]))).release).toBeNull();
-  });
-
-  it("lets only one of several concurrent requests ask GitHub", async () => {
-    const cold = answer([gh("v1.0.0")]);
-    await Promise.all([call(T, cold), call(T, cold), call(T, cold)]);
-    expect(cold).toHaveBeenCalledTimes(1);
-
-    const stale = answer([gh("v1.1.0")]);
-    const calls = await Promise.all([call(T + 900_001, stale), call(T + 900_001, stale)]);
-    await Promise.all(calls.map((c) => c.deferred));
-    expect(stale).toHaveBeenCalledTimes(1);
-  });
-
-  it("does not let a slow older answer overwrite a newer one", async () => {
-    let finish = (_: Response) => {};
-    const slow = vi.fn<typeof fetch>(() => new Promise((resolve) => (finish = resolve)));
-    const first = call(T, slow);
-    await vi.waitFor(() => expect(slow).toHaveBeenCalled());
-    await (
-      await call(T + 900_001, answer([gh("v1.0.0")]))
-    ).deferred;
-    finish(Response.json([]));
-    await first;
-    expect((await call(T + 900_002, answer([]))).release?.version).toBe("1.0.0");
+  // A build must not take a failure for "no release" and publish that.
+  it("throws when GitHub does not answer with a list", async () => {
+    await expect(fetchRelease(answer({ message: "rate limit" }, 403))).rejects.toThrow("status 403");
+    await expect(fetchRelease(answer({}))).rejects.toThrow("status 200");
   });
 
   it("looks at later pages before saying there is no release", async () => {
@@ -164,14 +77,6 @@ describe("latestRelease", () => {
     const fetcher = vi.fn<typeof fetch>(async (url) =>
       Response.json(String(url).endsWith("&page=2") ? [gh("v1.0.0")] : full),
     );
-    expect((await call(T, fetcher)).release?.version).toBe("1.0.0");
-  });
-
-  it("forgets a release that was withdrawn", async () => {
-    await call(T, answer([gh("v1.0.0")]));
-    await (
-      await call(T + 900_001, answer([]))
-    ).deferred;
-    expect((await call(T + 900_002, answer([]))).release).toBeNull();
+    expect((await fetchRelease(fetcher))?.version).toBe("1.0.0");
   });
 });
