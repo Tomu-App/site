@@ -35,8 +35,9 @@
   function onpointerleave(event: PointerEvent) {
     if (event.pointerType !== "mouse") return;
     leaving = setTimeout(() => {
-      // Closing would take the keyboard's focus with it.
-      if (!details.contains(document.activeElement)) set(leaveMenu({ open, byHover }));
+      // Closing would take the keyboard's focus with it, unless it is on the button, which stays.
+      const focused = document.activeElement;
+      if (focused === summary || !details.contains(focused)) set(leaveMenu({ open, byHover }));
     }, 200);
   }
 

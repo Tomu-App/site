@@ -105,6 +105,7 @@
   "download_data_note": "Updating keeps your lists. Uninstalling deletes them.",
   "download_notes_title": "What is new",
   "download_coming": "The app is coming.",
+  "download_unavailable": "The download is not available right now. Please try again later.",
   "nav_apps": "Apps",
   "apps_android": "Android app",
   "apps_android_hint": "Recommended",

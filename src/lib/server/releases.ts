@@ -1,10 +1,11 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import type { Db } from "./db/index";
 import { releaseCache } from "./db/schema";
 
 const RELEASES_URL = "https://api.github.com/repos/Tomu-App/app/releases?per_page=100";
 const MAX_AGE = 15 * 60_000;
+const MAX_PAGES = 10;
 const ID = "android";
 
 export type AndroidRelease = {
@@ -65,14 +66,13 @@ type Deps = {
 };
 
 /**
- * Asks GitHub and stores the answer. A failed request only moves `checkedAt`, so the last good
- * answer stays and the next try waits. Returns undefined on failure.
+ * Reads page after page until one holds a release. Null only if GitHub has no more pages;
+ * throws when a request fails or the page limit is reached without an answer.
  */
-async function refresh({ db, now, fetch, token }: Deps) {
-  let release: AndroidRelease | null;
-  let status: number | undefined;
-  try {
-    const res = await fetch(RELEASES_URL, {
+async function askGitHub(fetch: typeof globalThis.fetch, token?: string) {
+  const all: unknown[] = [];
+  for (let page = 1; page <= MAX_PAGES; page++) {
+    const res = await fetch(page === 1 ? RELEASES_URL : `${RELEASES_URL}&page=${page}`, {
       headers: {
         Accept: "application/vnd.github+json",
         "User-Agent": "tomu-site",
@@ -80,30 +80,61 @@ async function refresh({ db, now, fetch, token }: Deps) {
       },
       signal: AbortSignal.timeout(5000),
     });
-    status = res.status;
     const list: unknown = res.ok ? await res.json() : null;
-    if (!Array.isArray(list)) throw new Error("no list");
-    release = pickRelease(list);
-  } catch {
-    console.error("release check failed", status ?? "no answer");
-    await db
-      .insert(releaseCache)
-      .values({ id: ID, data: "", checkedAt: now })
-      .onConflictDoUpdate({ target: releaseCache.id, set: { checkedAt: now } });
+    if (!Array.isArray(list)) throw new Error(`status ${res.status}`);
+    all.push(...list);
+    const release = pickRelease(all);
+    if (release || list.length < 100) return release;
+  }
+  throw new Error("too many pages");
+}
+
+/**
+ * Moves `checkedAt` to now if it still is what the caller saw. Only one of several concurrent
+ * requests gets true, so only that one asks GitHub.
+ */
+async function claim(db: Db, now: number, seen: number | undefined) {
+  const rows =
+    seen === undefined
+      ? await db
+          .insert(releaseCache)
+          .values({ id: ID, data: "", checkedAt: now })
+          .onConflictDoNothing()
+          .returning()
+      : await db
+          .update(releaseCache)
+          .set({ checkedAt: now })
+          .where(and(eq(releaseCache.id, ID), eq(releaseCache.checkedAt, seen)))
+          .returning();
+  return rows.length > 0;
+}
+
+/**
+ * Asks GitHub and stores the answer. A failed request stores nothing: the claim already moved
+ * `checkedAt`, so the last good answer stays and the next try waits. Returns undefined on failure
+ * or when another request is already asking.
+ */
+async function refresh({ db, now, fetch, token }: Deps, seen?: number) {
+  if (!(await claim(db, now, seen))) return undefined;
+  let release: AndroidRelease | null;
+  try {
+    release = await askGitHub(fetch, token);
+  } catch (error) {
+    console.error("release check failed", error instanceof Error ? error.message : "no answer");
     return undefined;
   }
-  const row = { data: JSON.stringify(release), checkedAt: now };
+  // A newer claim wins: a slow answer must not overwrite what a later request stored.
   await db
-    .insert(releaseCache)
-    .values({ id: ID, ...row })
-    .onConflictDoUpdate({ target: releaseCache.id, set: row });
+    .update(releaseCache)
+    .set({ data: JSON.stringify(release) })
+    .where(and(eq(releaseCache.id, ID), eq(releaseCache.checkedAt, now)));
   return release;
 }
 
-/** Null when there is no release; undefined when GitHub has never answered. */
+/** Null when there is no release; undefined when there is no answer from GitHub yet. */
 export async function latestRelease(deps: Deps): Promise<AndroidRelease | null | undefined> {
   const [row] = await deps.db.select().from(releaseCache).where(eq(releaseCache.id, ID));
   if (!row) return refresh(deps);
-  if (deps.now - row.checkedAt >= MAX_AGE) deps.defer(refresh(deps));
+  if (deps.now - row.checkedAt >= MAX_AGE) deps.defer(refresh(deps, row.checkedAt));
   return row.data ? (JSON.parse(row.data) as AndroidRelease | null) : undefined;
 }

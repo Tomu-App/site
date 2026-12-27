@@ -135,6 +135,38 @@ describe("latestRelease", () => {
     expect((await call(T + 900_002, answer([]))).release).toBeNull();
   });
 
+  it("lets only one of several concurrent requests ask GitHub", async () => {
+    const cold = answer([gh("v1.0.0")]);
+    await Promise.all([call(T, cold), call(T, cold), call(T, cold)]);
+    expect(cold).toHaveBeenCalledTimes(1);
+
+    const stale = answer([gh("v1.1.0")]);
+    const calls = await Promise.all([call(T + 900_001, stale), call(T + 900_001, stale)]);
+    await Promise.all(calls.map((c) => c.deferred));
+    expect(stale).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not let a slow older answer overwrite a newer one", async () => {
+    let finish = (_: Response) => {};
+    const slow = vi.fn<typeof fetch>(() => new Promise((resolve) => (finish = resolve)));
+    const first = call(T, slow);
+    await vi.waitFor(() => expect(slow).toHaveBeenCalled());
+    await (
+      await call(T + 900_001, answer([gh("v1.0.0")]))
+    ).deferred;
+    finish(Response.json([]));
+    await first;
+    expect((await call(T + 900_002, answer([]))).release?.version).toBe("1.0.0");
+  });
+
+  it("looks at later pages before saying there is no release", async () => {
+    const full = Array.from({ length: 100 }, () => gh("v9.9.9", { draft: true }));
+    const fetcher = vi.fn<typeof fetch>(async (url) =>
+      Response.json(String(url).endsWith("&page=2") ? [gh("v1.0.0")] : full),
+    );
+    expect((await call(T, fetcher)).release?.version).toBe("1.0.0");
+  });
+
   it("forgets a release that was withdrawn", async () => {
     await call(T, answer([gh("v1.0.0")]));
     await (
