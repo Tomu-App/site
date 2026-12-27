@@ -120,10 +120,8 @@
     text-underline-offset: 0.2em;
     text-decoration-thickness: 0.08em;
   }
-  a:hover {
-    text-decoration-thickness: 0.14em;
-  }
   a:focus-visible,
+  summary:focus-visible,
   button:focus-visible,
   input:focus-visible {
     outline: 3px solid var(--ring);
@@ -190,6 +188,145 @@
   .btn-action:disabled {
     opacity: 0.6;
     cursor: progress;
+  }
+
+  /* Header and footer entries: a recess in the door under the pointer and for the current page. */
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    padding: 0 0.4rem;
+    white-space: nowrap;
+    border-radius: 0.5rem;
+    color: var(--door-ink);
+    font-weight: 600;
+    transition: background-color 160ms ease-out;
+  }
+  @media (min-width: 40rem) {
+    .nav-item {
+      padding: 0 0.75rem;
+    }
+  }
+  .nav-item:hover,
+  .nav-item[aria-current="page"] {
+    background: var(--door-deep);
+  }
+  /* The recess alone is hardly visible (1.14:1), so the current page gets a frame too. */
+  .nav-item[aria-current="page"],
+  .menu-item[aria-current="page"] {
+    box-shadow: inset 0 0 0 2px var(--field-line);
+  }
+
+  /* Header menus fly in from above and leave the same way. `content-visibility` holds the list on screen until it
+     has left; a browser without `::details-content` opens and closes it at once. */
+  .menu::details-content {
+    transition: content-visibility 180ms allow-discrete;
+  }
+  .menu > div {
+    opacity: 0;
+    translate: 0 -0.75rem;
+    transition:
+      opacity 180ms ease-out,
+      translate 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .menu[open] > div {
+    opacity: 1;
+    translate: 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 -0.75rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu::details-content,
+    .menu > div {
+      transition: none;
+    }
+  }
+
+  /* Entries of the header menus, alike in both: ink-blue fill for the marked one (the recommended app, the current
+     language), paper-light under the pointer. */
+  .menu-item {
+    border-radius: 0.5rem;
+    color: var(--door-ink);
+    transition:
+      background-color 160ms ease-out,
+      color 160ms ease-out;
+  }
+  .menu-item-marked,
+  .menu-item[aria-current="true"] {
+    background: var(--action);
+    color: var(--action-ink);
+  }
+  /* After the marked rule and as specific, so the pointer wins over the fill. */
+  .menu-item.menu-item:hover {
+    background: var(--slip);
+    color: var(--pen);
+  }
+
+  /* The phone's menu: a sheet from the right. `display` and `overlay` are held back until it has slid out again. */
+  .sheet {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(19rem, 85vw);
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0.75rem;
+    overflow-y: auto;
+    border: 0;
+    border-left: 2px solid var(--field-line);
+    background: var(--door-deep);
+    color: var(--door-ink);
+    translate: 100% 0;
+    transition:
+      translate 250ms cubic-bezier(0.22, 1, 0.36, 1),
+      overlay 250ms allow-discrete,
+      display 250ms allow-discrete;
+  }
+  .sheet:popover-open {
+    translate: 0;
+    @starting-style {
+      translate: 100% 0;
+    }
+  }
+  .sheet::backdrop {
+    background: rgb(0 0 0 / 0);
+    transition:
+      background-color 250ms ease-out,
+      overlay 250ms allow-discrete,
+      display 250ms allow-discrete;
+  }
+  .sheet:popover-open::backdrop {
+    background: rgb(0 0 0 / 0.5);
+    @starting-style {
+      background: rgb(0 0 0 / 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sheet,
+    .sheet::backdrop {
+      transition: none;
+    }
+  }
+
+  /* The second action beside .btn-action: same size, outlined. */
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 4rem;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--door-ink);
+    border-radius: 0.5rem;
+    color: var(--door-ink);
+    font-size: 1.375rem;
+    font-weight: 700;
+    transition: background-color 160ms ease-out;
+  }
+  .btn-outline:hover {
+    background: var(--door-deep);
   }
 
   /* Consent checkbox drawn in the page's own ink, visible in both modes. */
@@ -320,6 +457,31 @@
   border-radius: 0.5rem;
   font-weight: 700;
 }
+/* Expand and collapse are words with a chevron, not slabs: they come once per post. Still tall enough for a finger. */
+.metro summary .toggle {
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  margin: 0.25rem 0 0 -0.5rem;
+  padding: 0 0.5rem;
+  border: 0;
+  transition: background-color 160ms ease-out;
+}
+.metro summary .toggle::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  translate: 0 -0.15rem;
+  rotate: 45deg;
+}
+.metro summary .when-open::after {
+  translate: 0 0.1rem;
+  rotate: -135deg;
+}
+.metro summary:hover .toggle {
+  background: var(--door-deep);
+}
 .metro .terminus .toggle {
   margin-top: 0;
   cursor: pointer;
@@ -328,6 +490,28 @@
 .metro details:not([open]) .when-open,
 .metro details[open] :is(.excerpt, .when-closed) {
   display: none;
+}
+/* A post unrolls and rolls up. `interpolate-size` lets the height run to `auto`; a browser without it (or without
+   `::details-content`) opens at once, as before. */
+.metro details {
+  interpolate-size: allow-keywords;
+}
+.metro details::details-content {
+  block-size: 0;
+  overflow: clip;
+  /* Room for the focus ring of a link at the edge, which the clip would shave. */
+  overflow-clip-margin: 0.5rem;
+  transition:
+    block-size 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    content-visibility 280ms allow-discrete;
+}
+.metro details[open]::details-content {
+  block-size: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .metro details::details-content {
+    transition: none;
+  }
 }
 .metro summary:focus-visible {
   outline: 3px solid var(--ring);

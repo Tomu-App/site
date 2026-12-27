@@ -15,6 +15,13 @@
       "when": 1793985652769,
       "tag": "0001_lethal_starhawk",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798285688468,
+      "tag": "0002_careful_warhawk",
+      "breakpoints": true
     }
   ]
 }
